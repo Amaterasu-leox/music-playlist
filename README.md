@@ -14,3 +14,4 @@ Liste de référence de ma playlist locale (les fichiers audio ne sont pas versi
 - Jagame Thandhiram - Bujji (Dhanush, Santhosh Narayanan)
 - Jean-Jacques Goldman - Envole-moi
 - Tears For Fears - Everybody Wants To Rule The World
+- The Weeknd & Justice - My Only Vice [From Grand Theft Auto VI Original Score]
