@@ -27,7 +27,7 @@
     function playIndex(i) {
       if (!tracks[i]) return;
       current = i;
-      player.src = URL.createObjectURL(tracks[i].file);
+      player.src = URL.createObjectURL(tracks[i]);
       player.play();
       [...list.children].forEach((el, idx) => el.classList.toggle('active', idx === i));
     }
