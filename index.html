@@ -22,15 +22,22 @@
     const picker = document.getElementById('picker');
     const player = document.getElementById('player');
     const list = document.getElementById('list');
-    let tracks = [], current = 0;
+    let tracks = [], current = 0, currentUrl = null;
 
     function playIndex(i) {
       if (!tracks[i]) return;
       current = i;
-      player.src = URL.createObjectURL(tracks[i]);
-      player.play();
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      currentUrl = URL.createObjectURL(tracks[i]);
+      player.src = currentUrl;
+      player.load();
+      player.play().catch(err => console.warn('Lecture bloquée ou impossible :', err));
       [...list.children].forEach((el, idx) => el.classList.toggle('active', idx === i));
     }
+
+    player.addEventListener('error', () => {
+      console.error('Erreur audio :', player.error);
+    });
 
     picker.addEventListener('change', (e) => {
       tracks = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name));
