@@ -1,5 +1,8 @@
 # Playlist musicale (mpv)
 
+[▶ Lancer la musique](https://amaterasu-leox.github.io/music-playlist/)
+
+
 Liste de référence de ma playlist locale (les fichiers audio ne sont pas versionnés).
 
 - Angèle - Balance Ton Quoi

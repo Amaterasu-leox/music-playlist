@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Playlist musicale</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #111; color: #eee; }
+    audio { width: 100%; margin: 1rem 0; }
+    ul { list-style: none; padding: 0; }
+    li { padding: .4rem .6rem; border-bottom: 1px solid #222; cursor: pointer; }
+    li.active { background: #262626; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Playlist musicale</h1>
+  <p>Sélectionne tes fichiers <code>.mp3</code> locaux (ils ne sont pas hébergés sur GitHub) :</p>
+  <input id="picker" type="file" accept="audio/*" multiple />
+  <audio id="player" controls></audio>
+  <ul id="list"></ul>
+  <script>
+    const picker = document.getElementById('picker');
+    const player = document.getElementById('player');
+    const list = document.getElementById('list');
+    let tracks = [], current = 0;
+
+    function playIndex(i) {
+      if (!tracks[i]) return;
+      current = i;
+      player.src = URL.createObjectURL(tracks[i].file);
+      player.play();
+      [...list.children].forEach((el, idx) => el.classList.toggle('active', idx === i));
+    }
+
+    picker.addEventListener('change', (e) => {
+      tracks = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name));
+      list.innerHTML = '';
+      tracks.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.textContent = t.name;
+        li.onclick = () => playIndex(i);
+        list.appendChild(li);
+      });
+      if (tracks.length) playIndex(0);
+    });
+
+    player.addEventListener('ended', () => {
+      if (current + 1 < tracks.length) playIndex(current + 1);
+    });
+  </script>
+</body>
+</html>
